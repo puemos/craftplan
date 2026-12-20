@@ -1,7 +1,7 @@
 defmodule CraftplanWeb.Components.Core do
   @moduledoc false
   use Phoenix.Component
-  use Gettext, backend: Craftplan.Gettext
+  use Gettext, backend: CraftplanWeb.Gettext
 
   import CraftplanWeb.HtmlHelpers
 

@@ -1,0 +1,103 @@
+## "msgid"s in this file come from POT (.pot) files.
+###
+### Do not add, change, or remove "msgid"s manually here as
+### they're tied to the ones in the corresponding POT file
+### (with the same domain).
+###
+### Use "mix gettext.extract --merge" or "mix gettext.merge"
+### to merge POT files into PO files.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "can't be blank"
+msgstr "får inte vara tomt"
+
+msgid "has already been taken"
+msgstr "används redan"
+
+msgid "is invalid"
+msgstr "är ogiltigt"
+
+msgid "must be accepted"
+msgstr "måste godkännas"
+
+msgid "has invalid format"
+msgstr "har fel format"
+
+msgid "has an invalid entry"
+msgstr "innehåller en ogiltig post"
+
+msgid "is reserved"
+msgstr "är reserverat"
+
+msgid "does not match confirmation"
+msgstr "stämmer inte överens med bekräftelsen"
+
+msgid "is still associated with this entry"
+msgstr "är fortfarande kopplad till den här posten"
+
+msgid "are still associated with this entry"
+msgstr "är fortfarande kopplade till den här posten"
+
+msgid "should have %{count} item(s)"
+msgid_plural "should have %{count} item(s)"
+msgstr[0] "ska innehålla %{count} post"
+msgstr[1] "ska innehålla %{count} poster"
+
+msgid "should be %{count} character(s)"
+msgid_plural "should be %{count} character(s)"
+msgstr[0] "ska innehålla %{count} tecken"
+msgstr[1] "ska innehålla %{count} tecken"
+
+msgid "should be %{count} byte(s)"
+msgid_plural "should be %{count} byte(s)"
+msgstr[0] "ska innehålla %{count} byte"
+msgstr[1] "ska innehålla %{count} byte"
+
+msgid "should have at least %{count} item(s)"
+msgid_plural "should have at least %{count} item(s)"
+msgstr[0] "ska innehålla minst %{count} post"
+msgstr[1] "ska innehålla minst %{count} poster"
+
+msgid "should be at least %{count} character(s)"
+msgid_plural "should be at least %{count} character(s)"
+msgstr[0] "ska innehålla minst %{count} tecken"
+msgstr[1] "ska innehålla minst %{count} tecken"
+
+msgid "should be at least %{count} byte(s)"
+msgid_plural "should be at least %{count} byte(s)"
+msgstr[0] "ska innehålla minst %{count} byte"
+msgstr[1] "ska innehålla minst %{count} byte"
+
+msgid "should have at most %{count} item(s)"
+msgid_plural "should have at most %{count} item(s)"
+msgstr[0] "ska innehålla högst %{count} post"
+msgstr[1] "ska innehålla högst %{count} poster"
+
+msgid "should be at most %{count} character(s)"
+msgid_plural "should be at most %{count} character(s)"
+msgstr[0] "ska innehålla högst %{count} tecken"
+msgstr[1] "ska innehålla högst %{count} tecken"
+
+msgid "should be at most %{count} byte(s)"
+msgid_plural "should be at most %{count} byte(s)"
+msgstr[0] "ska innehålla högst %{count} byte"
+msgstr[1] "ska innehålla högst %{count} byte"
+
+msgid "must be less than %{number}"
+msgstr "måste vara mindre än %{number}"
+
+msgid "must be greater than %{number}"
+msgstr "måste vara större än %{number}"
+
+msgid "must be less than or equal to %{number}"
+msgstr "får vara högst %{number}"
+
+msgid "must be greater than or equal to %{number}"
+msgstr "måste vara minst %{number}"
+
+msgid "must be equal to %{number}"
+msgstr "måste vara lika med %{number}"

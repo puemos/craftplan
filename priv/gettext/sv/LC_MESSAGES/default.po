@@ -1,0 +1,346 @@
+## "msgid"s in this file come from POT (.pot) files.
+###
+### Do not add, change, or remove "msgid"s manually here as
+### they're tied to the ones in the corresponding POT file
+### (with the same domain).
+###
+### Use "mix gettext.extract --merge" or "mix gettext.merge"
+### to merge POT files into PO files.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: lib/craftplan_web/navigation.ex:275
+#: lib/craftplan_web/navigation.ex:306
+#, elixir-autogen, elixir-format
+msgid "API Keys"
+msgstr "API-nycklar"
+
+#: lib/craftplan_web/components/data_vis.ex:113
+#, elixir-autogen, elixir-format
+msgid "Actions"
+msgstr "Åtgärder"
+
+#: lib/craftplan_web/navigation.ex:130
+#, elixir-autogen, elixir-format
+msgid "Add Item"
+msgstr "Lägg till artikel"
+
+#: lib/craftplan_web/navigation.ex:102
+#: lib/craftplan_web/navigation.ex:269
+#: lib/craftplan_web/navigation.ex:288
+#, elixir-autogen, elixir-format
+msgid "Allergens"
+msgstr "Allergener"
+
+#: lib/craftplan_web/components/core.ex:252
+#, elixir-autogen, elixir-format
+msgid "Attempting to reconnect"
+msgstr "Försöker återansluta"
+
+#: lib/craftplan_web/navigation.ex:331
+#: lib/craftplan_web/navigation.ex:350
+#, elixir-autogen, elixir-format
+msgid "Batches"
+msgstr "Tillverkningssatser"
+
+#: lib/craftplan_web/components/layouts.ex:628
+#, elixir-autogen, elixir-format
+msgid "Breadcrumb"
+msgstr "Navigeringssökväg"
+
+#: lib/craftplan_web/components/layouts.ex:231
+#, elixir-autogen, elixir-format
+msgid "Browse"
+msgstr "Bläddra"
+
+#: lib/craftplan_web/navigation.ex:175
+#, elixir-autogen, elixir-format
+msgid "Calendar"
+msgstr "Kalender"
+
+#: lib/craftplan_web/navigation.ex:276
+#: lib/craftplan_web/navigation.ex:312
+#, elixir-autogen, elixir-format
+msgid "Calendar Feed"
+msgstr "Kalenderflöde"
+
+#: lib/craftplan_web/components/layouts.ex:86
+#, elixir-autogen, elixir-format
+msgid "Close navigation"
+msgstr "Stäng menyn"
+
+#: lib/craftplan_web/components/layouts.ex:578
+#: lib/craftplan_web/navigation.ex:254
+#, elixir-autogen, elixir-format
+msgid "Customers"
+msgstr "Kunder"
+
+#: lib/craftplan_web/navigation.ex:344
+#, elixir-autogen, elixir-format
+msgid "Daily"
+msgstr "Dag"
+
+#: lib/craftplan_web/components/core.ex:243
+#, elixir-autogen, elixir-format
+msgid "Error!"
+msgstr "Fel!"
+
+#: lib/craftplan_web/navigation.ex:282
+#, elixir-autogen, elixir-format
+msgid "General"
+msgstr "Allmänt"
+
+#: lib/craftplan_web/navigation.ex:268
+#, elixir-autogen, elixir-format
+msgid "General Settings"
+msgstr "Allmänna inställningar"
+
+#: lib/craftplan_web/components/core.ex:264
+#, elixir-autogen, elixir-format
+msgid "Hang in there while we get back on track"
+msgstr "Vänta medan vi försöker lösa problemet"
+
+#: lib/craftplan_web/components/layouts.ex:596
+#, elixir-autogen, elixir-format
+msgid "Home"
+msgstr "Hem"
+
+#: lib/craftplan_web/navigation.ex:274
+#: lib/craftplan_web/navigation.ex:300
+#, elixir-autogen, elixir-format
+msgid "Import & Export"
+msgstr "Import och export"
+
+#: lib/craftplan_web/components/layouts.ex:550
+#: lib/craftplan_web/navigation.ex:183
+#, elixir-autogen, elixir-format
+msgid "Inventory"
+msgstr "Lager"
+
+#: lib/craftplan_web/navigation.ex:94
+#: lib/craftplan_web/navigation.ex:126
+#, elixir-autogen, elixir-format
+msgid "Items"
+msgstr "Artiklar"
+
+#: lib/craftplan_web/components/layouts.ex:197
+#: lib/craftplan_web/components/layouts.ex:295
+#: lib/craftplan_web/components/layouts.ex:597
+#, elixir-autogen, elixir-format
+msgid "Log in"
+msgstr "Logga in"
+
+#: lib/craftplan_web/components/layouts.ex:189
+#, elixir-autogen, elixir-format
+msgid "Log out"
+msgstr "Logga ut"
+
+#: lib/craftplan_web/navigation.ex:329
+#, elixir-autogen, elixir-format
+msgid "Make Sheet"
+msgstr "Tillverkningslista"
+
+#: lib/craftplan_web/components/layouts.ex:231
+#, elixir-autogen, elixir-format
+msgid "Manage"
+msgstr "Administration"
+
+#: lib/craftplan_web/components/layouts.ex:182
+#, elixir-autogen, elixir-format
+msgid "Manage dashboard"
+msgstr "Administrationspanel"
+
+#: lib/craftplan_web/navigation.ex:201
+#: lib/craftplan_web/navigation.ex:330
+#, elixir-autogen, elixir-format
+msgid "Materials"
+msgstr "Material"
+
+#: lib/craftplan_web/navigation.ex:277
+#: lib/craftplan_web/navigation.ex:318
+#, elixir-autogen, elixir-format
+msgid "Members"
+msgstr "Medlemmar"
+
+#: lib/craftplan_web/navigation.ex:257
+#, elixir-autogen, elixir-format
+msgid "New Customer"
+msgstr "Ny kund"
+
+#: lib/craftplan_web/navigation.ex:186
+#, elixir-autogen, elixir-format
+msgid "New Material"
+msgstr "Nytt material"
+
+#: lib/craftplan_web/navigation.ex:161
+#, elixir-autogen, elixir-format
+msgid "New Order"
+msgstr "Ny order"
+
+#: lib/craftplan_web/navigation.ex:225
+#, elixir-autogen, elixir-format
+msgid "New Purchase Order"
+msgstr "Ny inköpsorder"
+
+#: lib/craftplan_web/navigation.ex:233
+#, elixir-autogen, elixir-format
+msgid "New Supplier"
+msgstr "Ny leverantör"
+
+#: lib/craftplan_web/navigation.ex:106
+#, elixir-autogen, elixir-format
+msgid "Nutrition"
+msgstr "Näringsinnehåll"
+
+#: lib/craftplan_web/navigation.ex:271
+#: lib/craftplan_web/navigation.ex:294
+#, elixir-autogen, elixir-format
+msgid "Nutritional Facts"
+msgstr "Näringsvärden"
+
+#: lib/craftplan_web/components/layouts.ex:284
+#, elixir-autogen, elixir-format
+msgid "Open manage"
+msgstr "Öppna administrationen"
+
+#: lib/craftplan_web/components/layouts.ex:134
+#, elixir-autogen, elixir-format
+msgid "Open navigation"
+msgstr "Öppna menyn"
+
+#: lib/craftplan_web/components/layouts.ex:571
+#: lib/craftplan_web/navigation.ex:142
+#: lib/craftplan_web/navigation.ex:158
+#, elixir-autogen, elixir-format
+msgid "Orders"
+msgstr "Order"
+
+#: lib/craftplan_web/components/layouts.ex:536
+#: lib/craftplan_web/navigation.ex:152
+#, elixir-autogen, elixir-format
+msgid "Overview"
+msgstr "Översikt"
+
+#: lib/craftplan_web/components/layouts.ex:78
+#: lib/craftplan_web/components/layouts.ex:108
+#, elixir-autogen, elixir-format
+msgid "Primary navigation"
+msgstr "Huvudmeny"
+
+#: lib/craftplan_web/components/layouts.ex:543
+#: lib/craftplan_web/navigation.ex:114
+#: lib/craftplan_web/navigation.ex:325
+#, elixir-autogen, elixir-format
+msgid "Production"
+msgstr "Produktion"
+
+#: lib/craftplan_web/components/layouts.ex:564
+#, elixir-autogen, elixir-format
+msgid "Products"
+msgstr "Produkter"
+
+#: lib/craftplan_web/navigation.ex:223
+#: lib/craftplan_web/navigation.ex:241
+#, elixir-autogen, elixir-format
+msgid "Purchase Orders"
+msgstr "Inköpsorder"
+
+#: lib/craftplan_web/components/layouts.ex:557
+#: lib/craftplan_web/navigation.ex:220
+#, elixir-autogen, elixir-format
+msgid "Purchasing"
+msgstr "Inköp"
+
+#: lib/craftplan_web/components/layouts.ex:290
+#, elixir-autogen, elixir-format
+msgid "Ready to manage your production workflow?"
+msgstr "Är du redo att planera och följa upp produktionen?"
+
+#: lib/craftplan_web/navigation.ex:189
+#: lib/craftplan_web/navigation.ex:213
+#, elixir-autogen, elixir-format
+msgid "Reorder Planner"
+msgstr "Påfyllnadsplanering"
+
+#: lib/craftplan_web/components/layouts.ex:598
+#, elixir-autogen, elixir-format
+msgid "Reset password"
+msgstr "Återställ lösenord"
+
+#: lib/craftplan_web/navigation.ex:328
+#, elixir-autogen, elixir-format
+msgid "Schedule"
+msgstr "Schema"
+
+#: lib/craftplan_web/components/layouts.ex:585
+#: lib/craftplan_web/navigation.ex:265
+#, elixir-autogen, elixir-format
+msgid "Settings"
+msgstr "Inställningar"
+
+#: lib/craftplan_web/components/core.ex:259
+#, elixir-autogen, elixir-format
+msgid "Something went wrong!"
+msgstr "Något gick fel!"
+
+#: lib/craftplan_web/navigation.ex:146
+#, elixir-autogen, elixir-format
+msgid "Statistics"
+msgstr "Statistik"
+
+#: lib/craftplan_web/navigation.ex:110
+#, elixir-autogen, elixir-format
+msgid "Stock"
+msgstr "Lagersaldo"
+
+#: lib/craftplan_web/components/core.ex:242
+#, elixir-autogen, elixir-format
+msgid "Success!"
+msgstr "Klart!"
+
+#: lib/craftplan_web/navigation.ex:231
+#: lib/craftplan_web/navigation.ex:247
+#, elixir-autogen, elixir-format
+msgid "Suppliers"
+msgstr "Leverantörer"
+
+#: lib/craftplan_web/navigation.ex:168
+#, elixir-autogen, elixir-format
+msgid "Table"
+msgstr "Tabell"
+
+#: lib/craftplan_web/navigation.ex:332
+#: lib/craftplan_web/navigation.ex:356
+#, elixir-autogen, elixir-format
+msgid "Traceability"
+msgstr "Spårbarhet"
+
+#: lib/craftplan_web/navigation.ex:187
+#: lib/craftplan_web/navigation.ex:207
+#, elixir-autogen, elixir-format
+msgid "Usage Forecast"
+msgstr "Förbrukningsprognos"
+
+#: lib/craftplan_web/components/layouts.ex:174
+#, elixir-autogen, elixir-format
+msgid "User menu"
+msgstr "Användarmeny"
+
+#: lib/craftplan_web/components/core.ex:247
+#, elixir-autogen, elixir-format
+msgid "We can't find the internet"
+msgstr "Ingen internetanslutning"
+
+#: lib/craftplan_web/navigation.ex:338
+#, elixir-autogen, elixir-format
+msgid "Weekly"
+msgstr "Vecka"
+
+#: lib/craftplan_web/components/core.ex:135
+#: lib/craftplan_web/components/core.ex:221
+#, elixir-autogen, elixir-format
+msgid "close"
+msgstr "Stäng"

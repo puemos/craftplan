@@ -18,6 +18,10 @@ import Config
 # script that automatically sets the env var above.
 alias Swoosh.ApiClient.Finch
 
+if System.get_env("CRAFTPLAN_LOCALE") == "sv" do
+  config :gettext, :default_locale, "sv"
+end
+
 if System.get_env("PHX_SERVER") do
   config :craftplan, CraftplanWeb.Endpoint, server: true
 end
