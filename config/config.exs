@@ -65,7 +65,11 @@ config :esbuild,
 
 config :ex_aws, http_client: ExAws.Request.Req
 
-config :ex_money, auto_start_exchange_rate_service: false
+config :ex_money,
+  auto_start_exchange_rate_service: false,
+  custom_currencies: [
+    XNO: [name: "Nano", symbol: "Ӿ", digits: 30]
+  ]
 
 config :localize, default_locale: "en", supported_locales: ["en"]
 
