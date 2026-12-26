@@ -18,9 +18,9 @@ defmodule CraftplanWeb.Components.Utils do
     # with our gettext backend as first argument. Translations are
     # available in the errors.po file (as we use the "errors" domain).
     if count = opts[:count] do
-      Gettext.dngettext(Craftplan.Gettext, "errors", msg, msg, count, opts)
+      Gettext.dngettext(CraftplanWeb.Gettext, "errors", msg, msg, count, opts)
     else
-      Gettext.dgettext(Craftplan.Gettext, "errors", msg, opts)
+      Gettext.dgettext(CraftplanWeb.Gettext, "errors", msg, opts)
     end
   end
 

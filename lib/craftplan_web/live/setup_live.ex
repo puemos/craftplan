@@ -4,6 +4,8 @@ defmodule CraftplanWeb.SetupLive do
 
   alias Craftplan.Accounts.User
 
+  on_mount {CraftplanWeb.LiveSettings, :locale_only}
+
   @impl true
   def mount(_params, _session, socket) do
     if admin_exists?() do

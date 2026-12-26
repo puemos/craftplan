@@ -6,6 +6,8 @@ defmodule CraftplanWeb.PageController do
       redirect(conn, to: ~p"/manage/production/schedule")
     else
       if admin_exists?() do
+        CraftplanWeb.LiveSettings.put_public_locale()
+
         release_version =
           case Application.spec(:craftplan, :vsn) do
             nil -> "dev"

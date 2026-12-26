@@ -8,10 +8,13 @@ The Settings area at **Manage → Settings** controls global configuration for y
 
 ## General Settings
 
+To set the initial language at startup, set `CRAFTPLAN_LOCALE` to an installed Gettext locale (for example, `sv`). An unset or unsupported code falls back to English. A saved language overrides this setting. Choose **Default** to use the deployment setting again.
+
 ![General Settings](/craftplan/screenshots/settings.webp)
 
 - **Hourly rate** — Default labor rate used in BOM labor step calculations. Individual steps can override this value.
 - **Overhead percentage** — Applied on top of labor costs during BOM rollup calculations.
+- **Interface language** — Choose English or Svenska for everyone using the instance. Save to reload the settings page in the selected language. Other open tabs pick up the change on reload. Swedish covers navigation, shared controls and validation messages. Some screens remain in English.
 - **Default currency** — Sets the currency for all monetary values (prices, costs, invoices).
 - **Use scientific notation on production batch sheets** — Off by default, so printed quantities use ordinary decimals (for example, `1000` instead of `1E+3`). Enable it to use scientific notation when applicable. This affects batch-sheet quantities, including materials, lots, and labor; configured units and stored quantities stay the same.
 

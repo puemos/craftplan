@@ -4,6 +4,45 @@ defmodule CraftplanWeb.ManageSettingsInteractionsLiveTest do
   import Phoenix.LiveViewTest
 
   @tag role: :admin
+  test "switching the instance language refreshes the document and persists across mounts", %{
+    conn: conn
+  } do
+    path = ~p"/manage/settings/general"
+    default = CraftplanWeb.Gettext.resolve_locale(nil)
+
+    {locale, title, menu, login} =
+      if default == "sv" do
+        {"en", "General", "Primary navigation", "Log in to workspace"}
+      else
+        {"sv", "Allmänt", "Huvudmeny", "Logga in på arbetsytan"}
+      end
+
+    {:ok, view, _} = live(conn, path)
+
+    assert has_element?(
+             view,
+             "#settings-form select[name='settings[locale]'] option[value='sv']",
+             "Svenska"
+           )
+
+    view |> form("#settings-form", settings: %{locale: locale}) |> render_submit()
+    assert_redirect(view, path)
+    assert Craftplan.Settings.get_settings!().locale == locale
+    assert html_response(get(build_conn(), ~p"/"), 200) =~ login
+    assert html_response(get(conn, path), 200) =~ ~s(<html lang="#{locale}")
+
+    {:ok, translated, _} = live(conn, path)
+    assert has_element?(translated, "#general-settings-title", title)
+    assert has_element?(translated, "#settings-form option[value='#{locale}'][selected]")
+    assert has_element?(translated, "#mobile-sidebar-panel[aria-label='#{menu}']")
+
+    translated |> form("#settings-form", settings: %{locale: ""}) |> render_submit()
+    assert_redirect(translated, path)
+    assert is_nil(Craftplan.Settings.get_settings!().locale)
+    assert html_response(get(conn, path), 200) =~ ~s(<html lang="#{default}")
+  end
+
+  @tag role: :admin
   test "batch sheet notation defaults to ordinary decimals and persists changes", %{
     conn: conn,
     user: user
