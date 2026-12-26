@@ -80,6 +80,7 @@ defmodule CraftplanWeb.Router do
                   :confirm_new_user,
                   path: "/auth/user/confirm_new_user",
                   token_as_route_param?: false,
+                  on_mount: [{CraftplanWeb.LiveSettings, :locale_only}],
                   auth_routes_prefix: "/auth",
                   overrides: [
                     CraftplanWeb.AuthOverrides,
@@ -93,6 +94,7 @@ defmodule CraftplanWeb.Router do
                   reset_path: "/reset",
                   auth_routes_prefix: "/auth",
                   on_mount: [
+                    {CraftplanWeb.LiveSettings, :locale_only},
                     CraftplanWeb.LiveCurrentPath,
                     {CraftplanWeb.LiveUserAuth, :live_no_user}
                   ],
@@ -102,6 +104,7 @@ defmodule CraftplanWeb.Router do
                   ]
 
     reset_route auth_routes_prefix: "/auth",
+                on_mount: [{CraftplanWeb.LiveSettings, :locale_only}],
                 overrides: [
                   CraftplanWeb.AuthOverrides,
                   Default

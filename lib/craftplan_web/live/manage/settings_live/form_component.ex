@@ -2,6 +2,8 @@ defmodule CraftplanWeb.SettingsLive.FormComponent do
   @moduledoc false
   use CraftplanWeb, :live_component
 
+  alias CraftplanWeb.Gettext, as: Translations
+
   @impl true
   def render(assigns) do
     ~H"""
@@ -21,18 +23,32 @@ defmodule CraftplanWeb.SettingsLive.FormComponent do
           >
             <div class="border-b border-stone-200 px-4 py-3">
               <h3 id="general-settings-title" class="text-base font-semibold text-stone-800">
-                General
+                {gettext("General")}
               </h3>
               <p class="mt-1 text-sm text-stone-600">
-                Set the default currency used across orders, invoices, and reports.
+                {gettext("Set the interface language and default currency for this workspace.")}
               </p>
             </div>
             <div class="space-y-4 p-4">
               <.input
+                field={@form[:locale]}
+                type="select"
+                label={gettext("Interface language")}
+                prompt={
+                  gettext("Default (%{language})",
+                    language: Translations.language_name(Translations.resolve_locale(nil))
+                  )
+                }
+                options={Translations.language_options()}
+              />
+              <p class="text-sm text-stone-600">
+                {gettext("Applies to everyone. Some screens are still in English.")}
+              </p>
+              <.input
                 field={@form[:currency]}
                 type="select"
                 options={currency_options()}
-                label="Default currency"
+                label={gettext("Default currency")}
               />
               <.input
                 field={@form[:batch_sheet_scientific_notation]}
@@ -367,7 +383,9 @@ defmodule CraftplanWeb.SettingsLive.FormComponent do
         </div>
 
         <:actions>
-          <.button variant={:primary} phx-disable-with="Saving...">Save Settings</.button>
+          <.button variant={:primary} phx-disable-with={gettext("Saving...")}>
+            {gettext("Save Settings")}
+          </.button>
         </:actions>
       </.simple_form>
     </div>
@@ -388,19 +406,26 @@ defmodule CraftplanWeb.SettingsLive.FormComponent do
     case AshPhoenix.Form.submit(socket.assigns.form, params: setting_params) do
       {:ok, settings} ->
         Craftplan.Mailer.apply_settings(settings)
-        notify_parent({:saved, settings})
-
-        {:noreply,
-         socket
-         |> put_flash(:info, "Settings updated successfully")
-         |> push_patch(to: socket.assigns.patch)}
+        {:noreply, after_save(socket, settings)}
 
       {:error, form} ->
         {:noreply, assign(socket, form: form)}
     end
   end
 
-  defp notify_parent(msg), do: send(self(), {__MODULE__, msg})
+  defp after_save(socket, settings) do
+    previous = Gettext.get_locale(Translations)
+    Translations.put_locale(settings.locale)
+    socket = put_flash(socket, :info, gettext("Settings updated successfully"))
+
+    if Gettext.get_locale(Translations) == previous do
+      send(self(), {__MODULE__, {:saved, settings}})
+      push_patch(socket, to: socket.assigns.patch)
+    else
+      # Reload the root document's lang attribute and all navigation labels.
+      redirect(socket, to: socket.assigns.patch)
+    end
+  end
 
   defp assign_form(%{assigns: %{settings: settings}} = socket) do
     form =

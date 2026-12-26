@@ -35,6 +35,7 @@ defmodule Craftplan.Settings.Settings do
     update :update do
       primary? true
       accept [:*, :email_api_key, :email_api_secret, :smtp_password]
+      validate one_of(:locale, CraftplanWeb.Gettext.locales()), where: changing(:locale)
     end
 
     create :init do
@@ -80,6 +81,13 @@ defmodule Craftplan.Settings.Settings do
 
   attributes do
     uuid_primary_key :id
+
+    attribute :locale, :string do
+      public? true
+      allow_nil? true
+
+      description "Interface language for this instance. Leave unset to use the deployment default."
+    end
 
     attribute :currency, Craftplan.Types.Currency do
       public? true

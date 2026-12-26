@@ -229,11 +229,11 @@ defmodule CraftplanWeb.SettingsLive.Index do
   end
 
   defp apply_action(socket, :index, _params) do
-    assign(socket, :page_title, "Settings")
+    assign(socket, :page_title, gettext("Settings"))
   end
 
   defp apply_action(socket, :general, _params) do
-    assign(socket, :page_title, "General Settings")
+    assign(socket, :page_title, gettext("General Settings"))
   end
 
   defp apply_action(socket, :allergens, _params) do

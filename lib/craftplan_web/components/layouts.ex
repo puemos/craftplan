@@ -74,7 +74,7 @@ defmodule CraftplanWeb.Layouts do
         <aside
           id="mobile-sidebar-panel"
           class="fixed inset-y-0 left-0 z-50 w-72 -translate-x-full transform bg-stone-50 shadow-lg transition-transform duration-200 ease-in-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-400"
-          lang={Gettext.get_locale(CraftplanWeb.Gettext)}
+          lang={CraftplanWeb.Gettext.html_lang()}
           aria-label={gettext("Primary navigation")}
         >
           <div class="flex h-16 items-center justify-between border-b border-stone-200 px-4">
@@ -104,7 +104,7 @@ defmodule CraftplanWeb.Layouts do
       <div class="flex min-h-screen bg-stone-50 text-stone-800">
         <aside
           class="bg-stone-50/90 hidden border-r border-stone-200 backdrop-blur md:fixed md:inset-y-0 md:flex md:w-72 md:flex-col"
-          lang={Gettext.get_locale(CraftplanWeb.Gettext)}
+          lang={CraftplanWeb.Gettext.html_lang()}
           aria-label={gettext("Primary navigation")}
         >
           <div class="min-h-14 flex items-center border-b border-stone-200 px-6">
@@ -124,7 +124,7 @@ defmodule CraftplanWeb.Layouts do
 
         <div class="flex w-full flex-col md:pl-72">
           <header
-            lang={Gettext.get_locale(CraftplanWeb.Gettext)}
+            lang={CraftplanWeb.Gettext.html_lang()}
             class="bg-stone-50/90 min-h-14 flex items-center gap-3 border-b border-stone-200 sm:px-6 lg:px-8"
           >
             <button

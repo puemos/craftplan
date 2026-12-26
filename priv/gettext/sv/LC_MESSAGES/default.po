@@ -88,11 +88,13 @@ msgstr "Dag"
 msgid "Error!"
 msgstr "Fel!"
 
+#: lib/craftplan_web/live/manage/settings_live/form_component.ex:26
 #: lib/craftplan_web/navigation.ex:282
 #, elixir-autogen, elixir-format
 msgid "General"
 msgstr "Allmänt"
 
+#: lib/craftplan_web/live/manage/settings_live/index.ex:236
 #: lib/craftplan_web/navigation.ex:268
 #, elixir-autogen, elixir-format
 msgid "General Settings"
@@ -276,6 +278,7 @@ msgid "Schedule"
 msgstr "Schema"
 
 #: lib/craftplan_web/components/layouts.ex:585
+#: lib/craftplan_web/live/manage/settings_live/index.ex:232
 #: lib/craftplan_web/navigation.ex:265
 #, elixir-autogen, elixir-format
 msgid "Settings"
@@ -344,3 +347,48 @@ msgstr "Vecka"
 #, elixir-autogen, elixir-format
 msgid "close"
 msgstr "Stäng"
+
+#: lib/craftplan_web/live/manage/settings_live/form_component.ex:45
+#, elixir-autogen, elixir-format
+msgid "Applies to everyone. Some screens are still in English."
+msgstr "Gäller alla användare. Vissa sidor är fortfarande på engelska."
+
+#: lib/craftplan_web/live/manage/settings_live/form_component.ex:38
+#, elixir-autogen, elixir-format
+msgid "Default (%{language})"
+msgstr "Standard (%{language})"
+
+#: lib/craftplan_web/live/manage/settings_live/form_component.ex:51
+#, elixir-autogen, elixir-format
+msgid "Default currency"
+msgstr "Standardvaluta"
+
+#: lib/craftplan_web/live/manage/settings_live/form_component.ex:36
+#, elixir-autogen, elixir-format
+msgid "Interface language"
+msgstr "Gränssnittsspråk"
+
+#: lib/craftplan_web/controllers/page_html/home.html.heex:16
+#, elixir-autogen, elixir-format
+msgid "Log in to workspace"
+msgstr "Logga in på arbetsytan"
+
+#: lib/craftplan_web/live/manage/settings_live/form_component.ex:387
+#, elixir-autogen, elixir-format
+msgid "Save Settings"
+msgstr "Spara inställningar"
+
+#: lib/craftplan_web/live/manage/settings_live/form_component.ex:386
+#, elixir-autogen, elixir-format
+msgid "Saving..."
+msgstr "Sparar …"
+
+#: lib/craftplan_web/live/manage/settings_live/form_component.ex:29
+#, elixir-autogen, elixir-format
+msgid "Set the interface language and default currency for this workspace."
+msgstr "Välj språk och standardvaluta för arbetsytan."
+
+#: lib/craftplan_web/live/manage/settings_live/form_component.ex:419
+#, elixir-autogen, elixir-format
+msgid "Settings updated successfully"
+msgstr "Inställningarna har sparats"

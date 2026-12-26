@@ -4,14 +4,60 @@ defmodule CraftplanWeb.GettextTest do
   import Phoenix.LiveViewTest
 
   alias CraftplanWeb.Components.Utils
+  alias CraftplanWeb.Gettext, as: Translations
   alias CraftplanWeb.Layouts
+  alias CraftplanWeb.LiveSettings
   alias CraftplanWeb.Navigation
   alias Phoenix.LiveView.Socket
 
   @endpoint CraftplanWeb.Endpoint
 
+  test "the language picker includes all compiled catalogs and uses native names" do
+    options = Translations.language_options()
+    assert {"English", "en"} in options
+    assert {"Svenska", "sv"} in options
+
+    assert Enum.sort(Enum.map(options, &elem(&1, 1))) ==
+             Enum.sort(Gettext.known_locales(Translations))
+  end
+
+  test "saved settings override the deployment default and unknown locales fall back safely" do
+    assert Translations.resolve_locale("en", "sv") == "en"
+    assert Translations.resolve_locale("sv", "en") == "sv"
+    assert Translations.resolve_locale(nil, "sv") == "sv"
+    assert Translations.resolve_locale("removed", "sv") == "sv"
+    assert Translations.resolve_locale(nil, "unknown") == "en"
+    assert Translations.resolve_locale(nil, nil) == "en"
+  end
+
+  test "settings accept installed languages and clearing the override, but reject unknown codes" do
+    settings = %Craftplan.Settings.Settings{locale: "sv"}
+
+    for locale <- ["en", "sv", ""] do
+      changeset = Ash.Changeset.for_update(settings, :update, %{locale: locale})
+      assert changeset.valid?
+    end
+
+    invalid = Ash.Changeset.for_update(settings, :update, %{locale: "unknown"})
+    refute invalid.valid?
+    assert Enum.any?(invalid.errors, &match?(%{field: :locale}, &1))
+  end
+
+  test "mounting a view applies the saved language before building navigation" do
+    for {locale, label} <- [{"sv", "Inställningar"}, {"en", "Settings"}] do
+      socket = %Socket{assigns: %{__changed__: %{}, settings: %{locale: locale}}}
+
+      assert {:cont, mounted} =
+               LiveSettings.on_mount(:default, %{}, %{"timezone" => "Etc/UTC"}, socket)
+
+      assert mounted.assigns.time_zone == "Etc/UTC"
+      navigation = Navigation.assign(mounted, :settings, [Navigation.root(:settings)])
+      assert [%{label: ^label}] = navigation.assigns.breadcrumbs
+    end
+  end
+
   test "Swedish navigation keeps the same routes on mobile and desktop" do
-    Gettext.with_locale(CraftplanWeb.Gettext, "sv", fn ->
+    Gettext.with_locale(Translations, "sv", fn ->
       html =
         render_component(&Layouts.sidebar_layout/1,
           current_path: "/manage/inventory",
@@ -31,7 +77,7 @@ defmodule CraftplanWeb.GettextTest do
   end
 
   test "Swedish navigation translates section names and preserves user data" do
-    Gettext.with_locale(CraftplanWeb.Gettext, "sv", fn ->
+    Gettext.with_locale(Translations, "sv", fn ->
       socket = %Socket{assigns: %{__changed__: %{}, live_action: :show}}
       material = %{name: "Steel", sku: "ST-1"}
       trail = [Navigation.root(:inventory), Navigation.resource(:material, material)]
@@ -45,7 +91,7 @@ defmodule CraftplanWeb.GettextTest do
   end
 
   test "Swedish validation errors interpolate numbers and use both plural forms" do
-    Gettext.with_locale(CraftplanWeb.Gettext, "sv", fn ->
+    Gettext.with_locale(Translations, "sv", fn ->
       assert Utils.translate_error({"can't be blank", []}) == "får inte vara tomt"
 
       assert Utils.translate_error({"must be less than %{number}", number: 5}) ==
@@ -60,7 +106,7 @@ defmodule CraftplanWeb.GettextTest do
   end
 
   test "English navigation and validation errors retain the original text" do
-    Gettext.with_locale(CraftplanWeb.Gettext, "en", fn ->
+    Gettext.with_locale(Translations, "en", fn ->
       html =
         render_component(&Layouts.sidebar_layout/1,
           current_path: "/manage/inventory",

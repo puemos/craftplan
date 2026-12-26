@@ -87,11 +87,13 @@ msgstr ""
 msgid "Error!"
 msgstr ""
 
+#: lib/craftplan_web/live/manage/settings_live/form_component.ex:26
 #: lib/craftplan_web/navigation.ex:282
 #, elixir-autogen, elixir-format
 msgid "General"
 msgstr ""
 
+#: lib/craftplan_web/live/manage/settings_live/index.ex:236
 #: lib/craftplan_web/navigation.ex:268
 #, elixir-autogen, elixir-format
 msgid "General Settings"
@@ -275,6 +277,7 @@ msgid "Schedule"
 msgstr ""
 
 #: lib/craftplan_web/components/layouts.ex:585
+#: lib/craftplan_web/live/manage/settings_live/index.ex:232
 #: lib/craftplan_web/navigation.ex:265
 #, elixir-autogen, elixir-format
 msgid "Settings"
@@ -342,4 +345,49 @@ msgstr ""
 #: lib/craftplan_web/components/core.ex:221
 #, elixir-autogen, elixir-format
 msgid "close"
+msgstr ""
+
+#: lib/craftplan_web/live/manage/settings_live/form_component.ex:45
+#, elixir-autogen, elixir-format
+msgid "Applies to everyone. Some screens are still in English."
+msgstr ""
+
+#: lib/craftplan_web/live/manage/settings_live/form_component.ex:38
+#, elixir-autogen, elixir-format
+msgid "Default (%{language})"
+msgstr ""
+
+#: lib/craftplan_web/live/manage/settings_live/form_component.ex:51
+#, elixir-autogen, elixir-format
+msgid "Default currency"
+msgstr ""
+
+#: lib/craftplan_web/live/manage/settings_live/form_component.ex:36
+#, elixir-autogen, elixir-format
+msgid "Interface language"
+msgstr ""
+
+#: lib/craftplan_web/controllers/page_html/home.html.heex:16
+#, elixir-autogen, elixir-format
+msgid "Log in to workspace"
+msgstr ""
+
+#: lib/craftplan_web/live/manage/settings_live/form_component.ex:387
+#, elixir-autogen, elixir-format
+msgid "Save Settings"
+msgstr ""
+
+#: lib/craftplan_web/live/manage/settings_live/form_component.ex:386
+#, elixir-autogen, elixir-format
+msgid "Saving..."
+msgstr ""
+
+#: lib/craftplan_web/live/manage/settings_live/form_component.ex:29
+#, elixir-autogen, elixir-format
+msgid "Set the interface language and default currency for this workspace."
+msgstr ""
+
+#: lib/craftplan_web/live/manage/settings_live/form_component.ex:419
+#, elixir-autogen, elixir-format
+msgid "Settings updated successfully"
 msgstr ""
