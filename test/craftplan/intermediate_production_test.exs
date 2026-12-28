@@ -120,8 +120,22 @@ defmodule Craftplan.IntermediateProductionTest do
                inputs: [%{lot_id: ctx.lot.id, quantity: 280}, %{lot_id: second.id, quantity: 20}]
              })
 
+    batch = Ash.load!(batch, [output_lot: [:current_stock], inputs: [:lot]], actor: ctx.actor)
+
     assert D.equal?(batch.total_cost, "4.6")
-    assert length(Ash.load!(batch, :inputs, actor: ctx.actor).inputs) == 2
+    assert D.equal?(batch.output_lot.current_stock, 240)
+    assert D.equal?(D.round(batch.output_lot.unit_cost, 8), "0.01916667")
+
+    input_costs = Map.new(batch.inputs, &{&1.lot.id, &1.unit_cost})
+    assert D.equal?(input_costs[ctx.lot.id], "0.015")
+    assert D.equal?(input_costs[second.id], "0.02")
+
+    assert D.equal?(
+             Ash.reload!(ctx.lot, load: :current_stock, actor: ctx.actor).current_stock,
+             720
+           )
+
+    assert D.equal?(Ash.reload!(second, load: :current_stock, actor: ctx.actor).current_stock, 80)
   end
 
   test "foreign recipe, repeated lot, and missing or additional materials are rejected", ctx do
