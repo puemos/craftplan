@@ -67,7 +67,7 @@ Put the flour material, not the wheat, in the bread's recipe. When a bread batch
 - Craftplan records one output material per intermediate batch. The 15 kg that did not become flour is not recorded as a separate quantity; it is simply the difference between input and output.
 - The $1.0588/kg figure counts ingredient cost only. Milling labor, energy, and equipment time are not added to an intermediate batch's cost.
 - Craftplan does not allocate cost to byproducts. Because the full $90 is carried by the 85 kg of flour, any bran you sell or feed out is not credited against it.
-- Recoverable bran (sellable or usable as an ingredient) and true waste (dust, spillage, moisture loss) are different in practice, but Craftplan does not currently distinguish them in a milling batch. If you stock bran, treat it as a separate material and add its stock manually, outside the cost calculation above.
+- Recoverable bran (sellable or usable as an ingredient) and true waste (dust, spillage, moisture loss) are different in practice, but Craftplan does not currently distinguish them in a milling batch. Any bran you keep is outside what the batch records: it is not linked to the milling batch, and it does not receive or reduce any of the $90.
 
 <details>
   <summary class="cursor-pointer font-semibold">Recipe, planning, and history screenshots</summary>
