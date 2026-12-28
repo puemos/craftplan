@@ -41,6 +41,34 @@ A 2-minute walkthrough of the current interface, with on-screen explanations and
 
 **Example:** $4.40 of inputs yields 950 g of blend, costing $4.63/kg. A loaf uses 400 g and a roll uses 100 g, leaving 450 g.
 
+## Example: milling wheat into flour
+
+Milling follows the same flow. Wheat is the raw input, flour is the stocked intermediate, and bread consumes the flour. The figures below are illustrative.
+
+1. **Receive the wheat.** A 100 kg lot arrives at $0.90/kg ($90).
+2. **Define the flour recipe.** On the flour material's **Production** tab, add wheat as the input and set the standard yield to the output you normally expect.
+3. **Mill and record.** Make a batch using 100 kg of wheat, then enter the usable flour you actually collected: 85 kg. Stock changes at **Complete & stock**: the wheat lot drops by 100 kg and a new flour lot of 85 kg is created.
+
+| | Quantity | Cost |
+| --- | --- | --- |
+| Wheat consumed | 100 kg | $90.00 |
+| Usable flour stocked | 85 kg | $90.00 total |
+| Extraction (actual ÷ planned) | 85% | |
+| Flour unit cost | | about $1.0588/kg ($90 ÷ 85 kg) |
+
+The flour lot's cost comes from the wheat actually consumed, divided by the flour actually recorded, so a poor extraction raises the cost per kilogram automatically. The recorded yield percentage compares your actual output with the planned amount for the batch.
+
+### Using the flour in bread
+
+Put the flour material, not the wheat, in the bread's recipe. When a bread batch completes, it draws down the flour lot and inherits its cost. For example, 0.5 kg of flour per loaf adds about $0.53 of flour cost per loaf. The wheat was already consumed once at milling, so it is never deducted or costed a second time, and traceability still links each loaf back to the wheat supplier lot.
+
+### What is and is not tracked
+
+- Craftplan records one output material per intermediate batch. The 15 kg that did not become flour is not recorded as a separate quantity; it is simply the difference between input and output.
+- The $1.0588/kg figure counts ingredient cost only. Milling labor, energy, and equipment time are not added to an intermediate batch's cost.
+- Craftplan does not allocate cost to byproducts. Because the full $90 is carried by the 85 kg of flour, any bran you sell or feed out is not credited against it.
+- Recoverable bran (sellable or usable as an ingredient) and true waste (dust, spillage, moisture loss) are different in practice, but Craftplan does not currently distinguish them in a milling batch. Any bran you keep is outside what the batch records: it is not linked to the milling batch, and it does not receive or reduce any of the $90.
+
 <details>
   <summary class="cursor-pointer font-semibold">Recipe, planning, and history screenshots</summary>
 
